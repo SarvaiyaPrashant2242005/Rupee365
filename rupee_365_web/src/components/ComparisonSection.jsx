@@ -1,4 +1,5 @@
 import { IconCheckCircle, IconXCircle } from './Icons'
+import Tilt3D from './Tilt3D'
 
 const TRADITIONAL_POINTS = [
   'Forces Day 1, Day 2, Day 3 in strict sequential order',
@@ -20,7 +21,7 @@ export default function ComparisonSection() {
   return (
     <section className="section">
       <div className="container">
-        <div className="section-head center">
+        <div className="section-head center" data-reveal="up">
           <div className="eyebrow">
             <span className="eyebrow-dot" />
             Why It Sticks
@@ -33,34 +34,42 @@ export default function ComparisonSection() {
         </div>
 
         <div className="compare-grid">
-          <div className="compare-card bad">
-            <span className="compare-tag">Traditional Challenges</span>
-            <h3>Rigid & All-or-Nothing</h3>
-            <ul className="compare-list">
-              {TRADITIONAL_POINTS.map((item) => (
-                <li key={item}>
-                  <span className="compare-icon-bad">
-                    <IconXCircle size={17} />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+          <div data-reveal="tilt" style={{ '--reveal-d': '0ms' }}>
+            <Tilt3D maxTilt={5} className="tilt-fill">
+              <div className="compare-card bad">
+                <span className="compare-tag">Traditional Challenges</span>
+                <h3>Rigid &amp; All-or-Nothing</h3>
+                <ul className="compare-list">
+                  {TRADITIONAL_POINTS.map((item) => (
+                    <li key={item}>
+                      <span className="compare-icon-bad">
+                        <IconXCircle size={17} />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Tilt3D>
           </div>
 
-          <div className="compare-card good">
-            <span className="compare-tag">Rupee365 Approach</span>
-            <h3>Flexible & Habit-First</h3>
-            <ul className="compare-list">
-              {RUPEE365_POINTS.map((item) => (
-                <li key={item}>
-                  <span className="compare-icon-good">
-                    <IconCheckCircle size={17} />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+          <div data-reveal="tilt" style={{ '--reveal-d': '100ms' }}>
+            <Tilt3D maxTilt={5} className="tilt-fill">
+              <div className="compare-card good">
+                <span className="compare-tag">Rupee365 Approach</span>
+                <h3>Flexible &amp; Habit-First</h3>
+                <ul className="compare-list">
+                  {RUPEE365_POINTS.map((item) => (
+                    <li key={item}>
+                      <span className="compare-icon-good">
+                        <IconCheckCircle size={17} />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Tilt3D>
           </div>
         </div>
       </div>

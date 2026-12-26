@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import AnimatedNumber from './components/AnimatedNumber'
 import CalculatorAndGrid from './components/CalculatorAndGrid'
 import ComparisonSection from './components/ComparisonSection'
 import DownloadAndFaq from './components/DownloadAndFaq'
@@ -9,7 +10,7 @@ import { IconArrowRight, IconCheck, IconDownload, IconShield, IconSparkles } fro
 import Navbar from './components/Navbar'
 import PhoneShowcase from './components/PhoneShowcase'
 import PrivacySection from './components/PrivacySection'
-import { formatCurrency } from './utils/currency'
+import { useScrollReveal } from './hooks/useScrollReveal'
 
 function getInitialTheme() {
   if (typeof window === 'undefined') return 'light'
@@ -21,6 +22,8 @@ function getInitialTheme() {
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme)
   const [currencyCode, setCurrencyCode] = useState('INR')
+
+  useScrollReveal()
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -38,30 +41,34 @@ export default function App() {
       <main>
         {/* Hero */}
         <section className="hero">
+          <div className="hero-bg-grid" aria-hidden="true" />
+          <div className="hero-orb hero-orb-1" aria-hidden="true" />
+          <div className="hero-orb hero-orb-2" aria-hidden="true" />
+
           <div className="container hero-grid">
-            <div>
-              <div className="hero-pill">
+            <div className="hero-copy">
+              <div className="hero-pill hero-enter" style={{ '--d': '0ms' }}>
                 <span className="hero-pill-badge">v1.0</span>
                 <span>100% Offline • Zero Bank Links • Private</span>
               </div>
 
-              <h1 className="hero-title">
+              <h1 className="hero-title hero-enter" style={{ '--d': '90ms' }}>
                 Save a little.
                 <br />
                 <span className="hero-title-accent">Achieve a lot.</span>
               </h1>
 
-              <p className="hero-subtitle">
+              <p className="hero-subtitle hero-enter" style={{ '--d': '170ms' }}>
                 Rupee365 turns any savings goal into a flexible number grid — from 30 days to a
                 full 365-day challenge. Pick any amount in any order, skip days with zero penalty,
                 and watch your streak grow privately on your device.
               </p>
 
-              <div className="hero-ctas">
+              <div className="hero-ctas hero-enter" style={{ '--d': '250ms' }}>
                 <a
                   href="/downloads/Rupee365.apk"
                   download="Rupee365.apk"
-                  className="btn btn-primary"
+                  className="btn btn-primary btn-shine"
                 >
                   <IconDownload size={17} />
                   Download APK (61.5 MB)
@@ -72,7 +79,7 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="hero-trust">
+              <div className="hero-trust hero-enter" style={{ '--d': '330ms' }}>
                 <span className="hero-trust-item">
                   <span className="hero-trust-icon">
                     <IconCheck size={16} />
@@ -93,9 +100,11 @@ export default function App() {
                 </span>
               </div>
 
-              <div className="hero-stat-strip">
+              <div className="hero-stat-strip hero-enter" style={{ '--d': '410ms' }}>
                 <div>
-                  <div className="hero-stat-value">{formatCurrency(66795, currencyCode)}</div>
+                  <div className="hero-stat-value">
+                    <AnimatedNumber value={66795} currencyCode={currencyCode} duration={650} />
+                  </div>
                   <div className="hero-stat-label">365-day target</div>
                 </div>
                 <div>
@@ -109,7 +118,9 @@ export default function App() {
               </div>
             </div>
 
-            <PhoneShowcase currencyCode={currencyCode} />
+            <div className="hero-enter hero-enter-phone" style={{ '--d': '180ms' }}>
+              <PhoneShowcase currencyCode={currencyCode} />
+            </div>
           </div>
         </section>
 

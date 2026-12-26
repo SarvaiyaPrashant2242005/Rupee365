@@ -7,7 +7,9 @@ import {
   getCurrencyInfo,
   triangularTarget,
 } from '../utils/currency'
+import AnimatedNumber from './AnimatedNumber'
 import { IconCheckCircle, IconClock, IconLock, IconSearch, IconUndo } from './Icons'
+import Tilt3D from './Tilt3D'
 
 const FILTERS = [
   { id: 'all', label: 'All' },
@@ -123,7 +125,7 @@ export default function CalculatorAndGrid({ currencyCode, onCurrencyChange }) {
   return (
     <section id="calculator" className="section">
       <div className="container">
-        <div className="section-head">
+        <div className="section-head" data-reveal="up">
           <div className="eyebrow">
             <span className="eyebrow-dot" />
             Interactive Preview
@@ -138,7 +140,7 @@ export default function CalculatorAndGrid({ currencyCode, onCurrencyChange }) {
 
         <div className="lab-grid">
           {/* Calculator Card */}
-          <div className="card">
+          <div className="card card-elevated" data-reveal="tilt" style={{ '--reveal-d': '0ms' }}>
             <div className="calc-top">
               <h3>Target Calculator</h3>
               <div className="currency-switch" role="group" aria-label="Select currency">
@@ -194,32 +196,39 @@ export default function CalculatorAndGrid({ currencyCode, onCurrencyChange }) {
               aria-label="Challenge length slider"
             />
 
-            <div className="calc-result">
-              <div className="calc-result-label">
-                Total target for a {formatNumber(safeDays, currencyCode)}-day challenge
+            <Tilt3D maxTilt={5} scale={1.01}>
+              <div className="calc-result">
+                <div className="calc-result-sheen" aria-hidden="true" />
+                <div className="calc-result-label">
+                  Total target for a {formatNumber(safeDays, currencyCode)}-day challenge
+                </div>
+                <div className="calc-result-value">
+                  <AnimatedNumber value={target} currencyCode={currencyCode} duration={360} />
+                </div>
+                <code className="calc-formula">
+                  {formatNumber(safeDays, currencyCode)} × ({formatNumber(safeDays, currencyCode)} + 1) / 2
+                </code>
               </div>
-              <div className="calc-result-value">
-                {formatCurrency(target, currencyCode)}
-              </div>
-              <code className="calc-formula">
-                {formatNumber(safeDays, currencyCode)} × ({formatNumber(safeDays, currencyCode)} + 1) / 2
-              </code>
-            </div>
+            </Tilt3D>
 
             <div className="calc-stats">
               <div className="calc-stat-box">
                 <span>Average per number</span>
-                <strong>{formatCurrency(averagePerEntry, currencyCode)}</strong>
+                <strong>
+                  <AnimatedNumber value={averagePerEntry} currencyCode={currencyCode} duration={320} />
+                </strong>
               </div>
               <div className="calc-stat-box">
                 <span>Midpoint entry</span>
-                <strong>{formatCurrency(midpoint, currencyCode)}</strong>
+                <strong>
+                  <AnimatedNumber value={midpoint} currencyCode={currencyCode} duration={320} />
+                </strong>
               </div>
             </div>
           </div>
 
           {/* Interactive Savings Grid Playground */}
-          <div className="card">
+          <div className="card card-elevated" data-reveal="tilt" style={{ '--reveal-d': '100ms' }}>
             <div className="playground-head">
               <h3>Savings Grid Playground</h3>
               <div className="playground-size" role="group" aria-label="Grid preview size">

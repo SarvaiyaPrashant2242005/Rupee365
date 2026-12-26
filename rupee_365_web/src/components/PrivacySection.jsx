@@ -1,4 +1,5 @@
 import { IconDatabase, IconShield, IconSmartphone, IconWifiOff } from './Icons'
+import Tilt3D from './Tilt3D'
 
 const PILLARS = [
   {
@@ -26,8 +27,9 @@ const PILLARS = [
 export default function PrivacySection() {
   return (
     <section id="privacy" className="section privacy-band">
-      <div className="container">
-        <div className="section-head">
+      <div className="privacy-grid-bg" aria-hidden="true" />
+      <div className="container" style={{ position: 'relative', zIndex: 1 }}>
+        <div className="section-head" data-reveal="up">
           <div className="eyebrow">
             <span className="eyebrow-dot" />
             Privacy First
@@ -40,16 +42,20 @@ export default function PrivacySection() {
         </div>
 
         <div className="privacy-grid">
-          {PILLARS.map((pillar) => (
-            <div key={pillar.title} className="privacy-card">
-              <div className="privacy-card-icon">{pillar.icon}</div>
-              <h3>{pillar.title}</h3>
-              <p>{pillar.text}</p>
+          {PILLARS.map((pillar, i) => (
+            <div key={pillar.title} data-reveal="tilt" style={{ '--reveal-d': `${i * 80}ms` }}>
+              <Tilt3D maxTilt={7} className="tilt-fill">
+                <div className="privacy-card">
+                  <div className="privacy-card-icon">{pillar.icon}</div>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.text}</p>
+                </div>
+              </Tilt3D>
             </div>
           ))}
         </div>
 
-        <div className="disclaimer-box" role="note">
+        <div className="disclaimer-box" role="note" data-reveal="up" style={{ '--reveal-d': '180ms' }}>
           <span className="disclaimer-icon">
             <IconShield size={20} />
           </span>

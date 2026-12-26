@@ -39,9 +39,10 @@ export default function DownloadAndFaq() {
   return (
     <section id="download" className="section">
       <div className="container">
-        <div className="download-banner">
+        <div className="download-banner" data-reveal="tilt">
           <span className="banner-ring banner-ring-tr" aria-hidden="true" />
           <span className="banner-ring banner-ring-bl" aria-hidden="true" />
+          <span className="banner-sheen" aria-hidden="true" />
 
           <div className="download-banner-inner">
             <h2>Make every rupee count.</h2>
@@ -53,7 +54,7 @@ export default function DownloadAndFaq() {
             <a
               href={APK_DOWNLOAD_URL}
               download={APK_FILENAME}
-              className="download-pill-btn"
+              className="download-pill-btn btn-shine"
               onClick={() => setDownloadStarted(true)}
             >
               <IconDownload size={18} />
@@ -94,7 +95,9 @@ export default function DownloadAndFaq() {
                       <IconChevronDown size={18} />
                     </span>
                   </button>
-                  {isOpen && <div className="faq-answer">{item.a}</div>}
+                  <div className="faq-answer-wrap">
+                    <div className="faq-answer">{item.a}</div>
+                  </div>
                 </div>
               )
             })}

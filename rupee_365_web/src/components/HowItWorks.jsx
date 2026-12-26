@@ -1,5 +1,6 @@
 import { formatCurrency } from '../utils/currency'
 import { IconCalendar, IconGrid, IconShield } from './Icons'
+import Tilt3D from './Tilt3D'
 
 export default function HowItWorks({ currencyCode = 'INR' }) {
   const steps = [
@@ -38,7 +39,7 @@ export default function HowItWorks({ currencyCode = 'INR' }) {
   return (
     <section id="how-it-works" className="section section-subtle">
       <div className="container">
-        <div className="section-head center">
+        <div className="section-head center" data-reveal="up">
           <div className="eyebrow">
             <span className="eyebrow-dot" />
             How Rupee365 Works
@@ -51,20 +52,24 @@ export default function HowItWorks({ currencyCode = 'INR' }) {
         </div>
 
         <div className="steps-grid">
-          {steps.map((step) => (
-            <article key={step.num} className="step-card">
-              <div className="step-header">
-                <div className="step-icon">{step.icon}</div>
-                <span className="step-num">STEP {step.num}</span>
-              </div>
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-              <div className="step-highlight">
-                <div className="step-highlight-label">{step.highlightLabel}</div>
-                <div className="step-highlight-val">{step.highlightValue}</div>
-                <div className="step-highlight-cap">{step.highlightCaption}</div>
-              </div>
-            </article>
+          {steps.map((step, i) => (
+            <div key={step.num} data-reveal="tilt" style={{ '--reveal-d': `${i * 90}ms` }}>
+              <Tilt3D maxTilt={6} className="tilt-fill">
+                <article className="step-card">
+                  <div className="step-header">
+                    <div className="step-icon">{step.icon}</div>
+                    <span className="step-num">STEP {step.num}</span>
+                  </div>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                  <div className="step-highlight">
+                    <div className="step-highlight-label">{step.highlightLabel}</div>
+                    <div className="step-highlight-val">{step.highlightValue}</div>
+                    <div className="step-highlight-cap">{step.highlightCaption}</div>
+                  </div>
+                </article>
+              </Tilt3D>
+            </div>
           ))}
         </div>
       </div>
